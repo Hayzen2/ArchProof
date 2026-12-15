@@ -1,0 +1,34 @@
+digraph VerificationFlow {
+  graph [label="ARCHPROOF  |  PROJECT VERIFICATION FLOW (NO GIT ANALYSIS)", labelloc=t,
+         fontname="DejaVu Sans", fontsize=20, fontcolor="#15253d", bgcolor="white", pad="0.35",
+         rankdir=TB, ranksep="0.58", nodesep="0.40", splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#a9bfd8",
+        fontname="DejaVu Sans", fontsize=11, fontcolor="#15253d", margin="0.19,0.14"];
+  edge [color="#64748b", arrowsize=0.67, penwidth=1.3, fontname="DejaVu Sans", fontsize=10];
+  select [label="1  Select approved local project\n+ configured checks or explicit subset", fillcolor="#dbeafe"];
+  policy [label="2  Validate canonical paths, check IDs,\npolicy and test origin", fillcolor="#dbeafe"];
+  snap [label="3  Capture consistent project snapshot\n(source + policy + selected docs)", fillcolor="#dbeafe"];
+  orch [label="4  Orchestrate approved isolated checks", fillcolor="#bfdbfe"];
+  select -> policy -> snap -> orch;
+  subgraph cluster_checks {
+    label="Four independent deterministic Guardians";
+    color="#91c6a0"; bgcolor="#f5fdf7"; style="rounded"; fontname="DejaVu Sans"; fontcolor="#166534";
+    a [label="Architecture\nArchUnit + ESLint", fillcolor="#dcfce7"];
+    b [label="Flow\nJUnit + Testcontainers", fillcolor="#dcfce7"];
+    c [label="Security\nAuthorization", fillcolor="#dcfce7"];
+    d [label="Experience\nPlaywright + axe", fillcolor="#dcfce7"];
+    {rank=same; a;b;c;d;}
+  }
+  orch -> a; orch -> b; orch -> c; orch -> d;
+  report [label="5  Normalize and store run evidence\nPASS / FAIL / WARNING / SKIPPED / INCONCLUSIVE", fillcolor="#bfdbfe"];
+  a -> report; b -> report; c -> report; d -> report;
+  optional [label="Optional AI explanation?", shape=diamond, fillcolor="#f3e8ff", color="#a78bfa"];
+  report -> optional;
+  rag [label="RAG retrieve approved ADRs\nfrom same project snapshot", fillcolor="#ede9fe"];
+  review [label="Read-only Review Agent\ninvestigates verified evidence", fillcolor="#ede9fe"];
+  view [label="6  Dashboard report\nstatuses + evidence + coverage", fillcolor="#dbeafe"];
+  optional -> rag [label="yes", color="#8b5cf6"];
+  rag -> review [color="#8b5cf6"];
+  review -> view [color="#8b5cf6"];
+  optional -> view [label="no"];
+}

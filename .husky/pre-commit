@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+if [ ! -x node_modules/.bin/lint-staged ]; then
+  echo 'Commit rejected: first run npm install to activate the quality checks.' >&2
+  exit 1
+fi
+
+# Fails on staged formatting or lint errors; never changes source files.
+npm run precommit:check

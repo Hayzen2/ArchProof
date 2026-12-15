@@ -1,0 +1,245 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ArchProof · Overall system flow",
+    "subtitle": "Planned design · Selected Guardians run independently. AI review leaves results unchanged.",
+    "locale": "en",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "output": "docs/diagrams/overall-system-flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Request"
+    },
+    {
+      "id": "lane1",
+      "label": "Selected checks"
+    },
+    {
+      "id": "lane2",
+      "label": "Report"
+    },
+    {
+      "id": "lane3",
+      "label": "Optional review"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "src",
+      "lane": "lane0",
+      "col": 0,
+      "type": "frontend",
+      "label": "Select Codebase",
+      "sublabel": "Local project",
+      "icon": "person"
+    },
+    {
+      "id": "config",
+      "lane": "lane0",
+      "col": 1,
+      "type": "backend",
+      "label": "Load configuration",
+      "sublabel": "Project settings"
+    },
+    {
+      "id": "select",
+      "lane": "lane0",
+      "col": 2,
+      "type": "frontend",
+      "label": "Select checks",
+      "sublabel": "Dashboard",
+      "icon": "person",
+      "brand": "vue",
+      "width": 150
+    },
+    {
+      "id": "api",
+      "lane": "lane0",
+      "col": 3,
+      "type": "backend",
+      "label": "Spring Boot REST API",
+      "sublabel": "Receive request",
+      "brand": "spring",
+      "width": 194
+    },
+    {
+      "id": "run",
+      "lane": "lane0",
+      "col": 4,
+      "type": "backend",
+      "label": "Verification Orchestrator",
+      "sublabel": "Prepare environment"
+    },
+    {
+      "id": "arch",
+      "lane": "lane1",
+      "col": 1,
+      "type": "security",
+      "label": "Architecture Guardian",
+      "sublabel": "ArchUnit / ESLint"
+    },
+    {
+      "id": "flow",
+      "lane": "lane1",
+      "col": 2,
+      "type": "security",
+      "label": "Flow Guardian",
+      "sublabel": "JUnit / Testcontainers"
+    },
+    {
+      "id": "sec",
+      "lane": "lane1",
+      "col": 3,
+      "type": "security",
+      "label": "Security Guardian",
+      "sublabel": "Authorization tests"
+    },
+    {
+      "id": "exp",
+      "lane": "lane1",
+      "col": 4,
+      "type": "security",
+      "label": "Experience Guardian",
+      "sublabel": "Playwright / axe-core"
+    },
+    {
+      "id": "agg",
+      "lane": "lane2",
+      "col": 2,
+      "type": "backend",
+      "label": "Report Aggregator",
+      "sublabel": "Results & evidence"
+    },
+    {
+      "id": "db",
+      "lane": "lane2",
+      "col": 3,
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Save report",
+      "brand": "postgresql",
+      "width": 150
+    },
+    {
+      "id": "show",
+      "lane": "lane2",
+      "col": 4,
+      "type": "frontend",
+      "label": "Display report",
+      "sublabel": "Dashboard",
+      "icon": "success",
+      "brand": "vue",
+      "tag": "END",
+      "width": 155
+    },
+    {
+      "id": "agent",
+      "lane": "lane3",
+      "col": 4,
+      "type": "cloud",
+      "label": "Bounded AI Review Agent",
+      "sublabel": "Investigate findings",
+      "icon": "cloud",
+      "tag": "OPTIONAL"
+    }
+  ],
+  "edges": [
+    {
+      "id": "src-config",
+      "from": "src",
+      "to": "config",
+      "variant": "default"
+    },
+    {
+      "id": "config-select",
+      "from": "config",
+      "to": "select",
+      "variant": "default"
+    },
+    {
+      "id": "select-api",
+      "from": "select",
+      "to": "api",
+      "variant": "default"
+    },
+    {
+      "id": "api-run",
+      "from": "api",
+      "to": "run",
+      "variant": "default"
+    },
+    {
+      "id": "run-arch",
+      "from": "run",
+      "to": "arch",
+      "variant": "default"
+    },
+    {
+      "id": "arch-agg",
+      "from": "arch",
+      "to": "agg",
+      "variant": "default"
+    },
+    {
+      "id": "agg-db",
+      "from": "agg",
+      "to": "db",
+      "variant": "default"
+    },
+    {
+      "id": "db-show",
+      "from": "db",
+      "to": "show",
+      "variant": "default"
+    },
+    {
+      "id": "show-agent",
+      "from": "show",
+      "to": "agent",
+      "variant": "dashed"
+    },
+    {
+      "id": "run-flow",
+      "from": "run",
+      "to": "flow",
+      "variant": "default"
+    },
+    {
+      "id": "flow-agg",
+      "from": "flow",
+      "to": "agg",
+      "variant": "default"
+    },
+    {
+      "id": "run-sec",
+      "from": "run",
+      "to": "sec",
+      "variant": "default"
+    },
+    {
+      "id": "sec-agg",
+      "from": "sec",
+      "to": "agg",
+      "variant": "default"
+    },
+    {
+      "id": "run-exp",
+      "from": "run",
+      "to": "exp",
+      "variant": "default"
+    },
+    {
+      "id": "exp-agg",
+      "from": "exp",
+      "to": "agg",
+      "variant": "default"
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ArchProof · FirstRun Guardian flow",
+    "subtitle": "Planned design · Optional exploration. Only predefined assertions can confirm success.",
+    "locale": "en",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "output": "docs/diagrams/firstrun-guardian-flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Onboarding"
+    },
+    {
+      "id": "lane1",
+      "label": "Browser actions"
+    },
+    {
+      "id": "lane2",
+      "label": "Goal evaluation"
+    },
+    {
+      "id": "lane3",
+      "label": "Journey outcomes"
+    },
+    {
+      "id": "lane4",
+      "label": "Report"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "goal",
+      "lane": "lane0",
+      "col": 1,
+      "type": "frontend",
+      "label": "Select onboarding goal",
+      "sublabel": "User",
+      "icon": "person"
+    },
+    {
+      "id": "data",
+      "lane": "lane0",
+      "col": 2,
+      "type": "backend",
+      "label": "Prepare test data",
+      "sublabel": "Synthetic user"
+    },
+    {
+      "id": "app",
+      "lane": "lane0",
+      "col": 3,
+      "type": "backend",
+      "label": "Target Application",
+      "sublabel": "Start isolated app",
+      "brand": "spring",
+      "width": 181
+    },
+    {
+      "id": "ctrl",
+      "lane": "lane0",
+      "col": 4,
+      "type": "cloud",
+      "label": "FirstRun Agent Controller",
+      "sublabel": "Manage exploration"
+    },
+    {
+      "id": "adapter",
+      "lane": "lane0",
+      "col": 5,
+      "type": "frontend",
+      "label": "FirstRun Browser Adapter",
+      "sublabel": "Observe browser state",
+      "icon": "frontend"
+    },
+    {
+      "id": "observe",
+      "lane": "lane2",
+      "col": 4,
+      "type": "backend",
+      "label": "Usable evidence?",
+      "sublabel": "Environment & browser",
+      "icon": "decision"
+    },
+    {
+      "id": "success",
+      "lane": "lane2",
+      "col": 3,
+      "type": "backend",
+      "label": "Goal achieved?",
+      "sublabel": "Deterministic assertion",
+      "icon": "decision"
+    },
+    {
+      "id": "budget",
+      "lane": "lane2",
+      "col": 1,
+      "type": "backend",
+      "label": "Budget left?",
+      "sublabel": "Time & actions",
+      "icon": "decision"
+    },
+    {
+      "id": "ai",
+      "lane": "lane1",
+      "col": 1,
+      "type": "cloud",
+      "label": "AI Provider",
+      "sublabel": "Choose next action",
+      "brand": "ollama",
+      "width": 150
+    },
+    {
+      "id": "allow",
+      "lane": "lane1",
+      "col": 2,
+      "type": "security",
+      "label": "Action allowed?",
+      "sublabel": "Controller & adapter",
+      "icon": "decision"
+    },
+    {
+      "id": "exec",
+      "lane": "lane1",
+      "col": 3,
+      "type": "frontend",
+      "label": "FirstRun Browser Adapter",
+      "sublabel": "Execute permitted action",
+      "icon": "frontend"
+    },
+    {
+      "id": "updated",
+      "lane": "lane1",
+      "col": 4,
+      "type": "frontend",
+      "label": "Observe updated state",
+      "sublabel": "Browser evidence",
+      "icon": "frontend"
+    },
+    {
+      "id": "blocked",
+      "lane": "lane1",
+      "col": 0,
+      "type": "security",
+      "label": "BLOCKED",
+      "sublabel": "Required action denied",
+      "icon": "stop"
+    },
+    {
+      "id": "timeout",
+      "lane": "lane3",
+      "col": 1,
+      "type": "external",
+      "label": "NOT_COMPLETED",
+      "sublabel": "Budget exhausted",
+      "icon": "clock"
+    },
+    {
+      "id": "done",
+      "lane": "lane3",
+      "col": 3,
+      "type": "backend",
+      "label": "COMPLETED",
+      "sublabel": "Assertion satisfied",
+      "icon": "success"
+    },
+    {
+      "id": "unknown",
+      "lane": "lane3",
+      "col": 4,
+      "type": "external",
+      "label": "INCONCLUSIVE",
+      "sublabel": "Insufficient evidence",
+      "icon": "neutral"
+    },
+    {
+      "id": "collect",
+      "lane": "lane4",
+      "col": 1,
+      "type": "backend",
+      "label": "Collect journey",
+      "sublabel": "Steps, errors, screenshots"
+    },
+    {
+      "id": "report",
+      "lane": "lane4",
+      "col": 2,
+      "type": "backend",
+      "label": "Journey report",
+      "sublabel": "Potential UX improvements"
+    },
+    {
+      "id": "agg",
+      "lane": "lane4",
+      "col": 3,
+      "type": "backend",
+      "label": "Report Aggregator"
+    },
+    {
+      "id": "db",
+      "lane": "lane4",
+      "col": 4,
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Save journey",
+      "brand": "postgresql",
+      "width": 150
+    },
+    {
+      "id": "show",
+      "lane": "lane4",
+      "col": 5,
+      "type": "frontend",
+      "label": "Display results",
+      "sublabel": "Dashboard",
+      "icon": "success",
+      "brand": "vue",
+      "tag": "END",
+      "width": 162
+    }
+  ],
+  "edges": [
+    {
+      "id": "goal-data",
+      "from": "goal",
+      "to": "data",
+      "variant": "default"
+    },
+    {
+      "id": "data-app",
+      "from": "data",
+      "to": "app",
+      "variant": "default"
+    },
+    {
+      "id": "app-ctrl",
+      "from": "app",
+      "to": "ctrl",
+      "variant": "dashed"
+    },
+    {
+      "id": "ctrl-adapter",
+      "from": "ctrl",
+      "to": "adapter",
+      "variant": "default"
+    },
+    {
+      "id": "adapter-observe",
+      "from": "adapter",
+      "to": "observe",
+      "variant": "default"
+    },
+    {
+      "id": "observe-success",
+      "from": "observe",
+      "to": "success",
+      "variant": "default",
+      "label": "Yes"
+    },
+    {
+      "id": "success-budget",
+      "from": "success",
+      "to": "budget",
+      "variant": "default",
+      "label": "No"
+    },
+    {
+      "id": "budget-ai",
+      "from": "budget",
+      "to": "ai",
+      "variant": "dashed",
+      "label": "Yes"
+    },
+    {
+      "id": "ai-allow",
+      "from": "ai",
+      "to": "allow",
+      "variant": "dashed"
+    },
+    {
+      "id": "allow-exec",
+      "from": "allow",
+      "to": "exec",
+      "variant": "default",
+      "label": "Yes"
+    },
+    {
+      "id": "exec-updated",
+      "from": "exec",
+      "to": "updated",
+      "variant": "default"
+    },
+    {
+      "id": "updated-observe",
+      "from": "updated",
+      "to": "observe",
+      "variant": "default"
+    },
+    {
+      "id": "observe-unknown",
+      "from": "observe",
+      "to": "unknown",
+      "variant": "default",
+      "label": "No"
+    },
+    {
+      "id": "unknown-collect",
+      "from": "unknown",
+      "to": "collect",
+      "variant": "default"
+    },
+    {
+      "id": "collect-report",
+      "from": "collect",
+      "to": "report",
+      "variant": "default"
+    },
+    {
+      "id": "report-agg",
+      "from": "report",
+      "to": "agg",
+      "variant": "default"
+    },
+    {
+      "id": "agg-db",
+      "from": "agg",
+      "to": "db",
+      "variant": "default"
+    },
+    {
+      "id": "db-show",
+      "from": "db",
+      "to": "show",
+      "variant": "default"
+    },
+    {
+      "id": "success-done",
+      "from": "success",
+      "to": "done",
+      "variant": "default",
+      "label": "Yes"
+    },
+    {
+      "id": "done-collect",
+      "from": "done",
+      "to": "collect",
+      "variant": "default"
+    },
+    {
+      "id": "budget-timeout",
+      "from": "budget",
+      "to": "timeout",
+      "variant": "default",
+      "label": "No"
+    },
+    {
+      "id": "timeout-collect",
+      "from": "timeout",
+      "to": "collect",
+      "variant": "default"
+    },
+    {
+      "id": "allow-blocked",
+      "from": "allow",
+      "to": "blocked",
+      "variant": "default",
+      "label": "No"
+    },
+    {
+      "id": "blocked-collect",
+      "from": "blocked",
+      "to": "collect",
+      "variant": "default"
+    }
+  ]
+}

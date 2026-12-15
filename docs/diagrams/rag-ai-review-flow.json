@@ -1,0 +1,294 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ArchProof · RAG and Bounded AI Review Agent flow",
+    "subtitle": "Planned design · Read-only investigation. No source edits, arbitrary commands or changes to verification results.",
+    "locale": "en",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "output": "docs/diagrams/rag-ai-review-flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Document indexing"
+    },
+    {
+      "id": "lane1",
+      "label": "Investigation"
+    },
+    {
+      "id": "lane2",
+      "label": "Read-only loop"
+    },
+    {
+      "id": "lane3",
+      "label": "Response"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "docs",
+      "lane": "lane0",
+      "col": 3,
+      "type": "external",
+      "label": "Codebase",
+      "sublabel": "Local docs & ADRs",
+      "icon": "start"
+    },
+    {
+      "id": "split",
+      "lane": "lane0",
+      "col": 2,
+      "type": "backend",
+      "label": "Read & split documents",
+      "sublabel": "Custom Java RAG Engine"
+    },
+    {
+      "id": "embed",
+      "lane": "lane0",
+      "col": 1,
+      "type": "cloud",
+      "label": "AI Provider",
+      "sublabel": "Generate embeddings",
+      "brand": "ollama",
+      "width": 150
+    },
+    {
+      "id": "db",
+      "lane": "lane0",
+      "col": 0,
+      "type": "database",
+      "label": "PostgreSQL + pgvector",
+      "sublabel": "Store chunks & vectors",
+      "brand": "postgresql",
+      "width": 201
+    },
+    {
+      "id": "ask",
+      "lane": "lane1",
+      "col": 0,
+      "type": "frontend",
+      "label": "Choose finding",
+      "sublabel": "Or ask a question",
+      "icon": "person"
+    },
+    {
+      "id": "agent",
+      "lane": "lane1",
+      "col": 1,
+      "type": "cloud",
+      "label": "Bounded AI Review Agent",
+      "sublabel": "Read verification evidence"
+    },
+    {
+      "id": "ready",
+      "lane": "lane1",
+      "col": 2,
+      "type": "cloud",
+      "label": "Provider available?",
+      "icon": "decision"
+    },
+    {
+      "id": "enough",
+      "lane": "lane1",
+      "col": 4,
+      "type": "backend",
+      "label": "Enough evidence?",
+      "icon": "decision"
+    },
+    {
+      "id": "budget",
+      "lane": "lane2",
+      "col": 4,
+      "type": "backend",
+      "label": "Budget left?",
+      "sublabel": "Steps, time & context",
+      "icon": "decision"
+    },
+    {
+      "id": "choose",
+      "lane": "lane2",
+      "col": 3,
+      "type": "cloud",
+      "label": "Choose missing context",
+      "sublabel": "AI Provider"
+    },
+    {
+      "id": "lookup",
+      "lane": "lane2",
+      "col": 2,
+      "type": "backend",
+      "label": "Run permitted lookup",
+      "sublabel": "Read-only actions"
+    },
+    {
+      "id": "rag",
+      "lane": "lane2",
+      "col": 1,
+      "type": "backend",
+      "label": "Custom Java RAG Engine",
+      "sublabel": "Retrieve cited chunks"
+    },
+    {
+      "id": "back",
+      "lane": "lane2",
+      "col": 0,
+      "type": "backend",
+      "label": "Return to agent",
+      "sublabel": "Documents & evidence"
+    },
+    {
+      "id": "explain",
+      "lane": "lane3",
+      "col": 4,
+      "type": "cloud",
+      "label": "Generate explanation",
+      "sublabel": "Cite evidence"
+    },
+    {
+      "id": "fallback",
+      "lane": "lane3",
+      "col": 2,
+      "type": "external",
+      "label": "Show available evidence",
+      "sublabel": "AI offline or gaps",
+      "icon": "neutral"
+    },
+    {
+      "id": "show",
+      "lane": "lane3",
+      "col": 3,
+      "type": "frontend",
+      "label": "Display response",
+      "sublabel": "Dashboard",
+      "icon": "success",
+      "brand": "vue",
+      "tag": "END",
+      "width": 168
+    }
+  ],
+  "edges": [
+    {
+      "id": "docs-split",
+      "from": "docs",
+      "to": "split",
+      "variant": "default"
+    },
+    {
+      "id": "split-embed",
+      "from": "split",
+      "to": "embed",
+      "variant": "dashed"
+    },
+    {
+      "id": "embed-db",
+      "from": "embed",
+      "to": "db",
+      "variant": "dashed"
+    },
+    {
+      "id": "db-rag",
+      "from": "db",
+      "to": "rag",
+      "variant": "default"
+    },
+    {
+      "id": "ask-agent",
+      "from": "ask",
+      "to": "agent",
+      "variant": "dashed"
+    },
+    {
+      "id": "agent-ready",
+      "from": "agent",
+      "to": "ready",
+      "variant": "dashed"
+    },
+    {
+      "id": "ready-enough",
+      "from": "ready",
+      "to": "enough",
+      "variant": "default",
+      "label": "Yes"
+    },
+    {
+      "id": "enough-explain",
+      "from": "enough",
+      "to": "explain",
+      "variant": "dashed",
+      "label": "Yes"
+    },
+    {
+      "id": "explain-show",
+      "from": "explain",
+      "to": "show",
+      "variant": "default"
+    },
+    {
+      "id": "ready-fallback",
+      "from": "ready",
+      "to": "fallback",
+      "variant": "default",
+      "label": "No"
+    },
+    {
+      "id": "fallback-show",
+      "from": "fallback",
+      "to": "show",
+      "variant": "default"
+    },
+    {
+      "id": "enough-budget",
+      "from": "enough",
+      "to": "budget",
+      "variant": "default",
+      "label": "No"
+    },
+    {
+      "id": "budget-choose",
+      "from": "budget",
+      "to": "choose",
+      "variant": "dashed",
+      "label": "Yes"
+    },
+    {
+      "id": "choose-lookup",
+      "from": "choose",
+      "to": "lookup",
+      "variant": "default"
+    },
+    {
+      "id": "lookup-rag",
+      "from": "lookup",
+      "to": "rag",
+      "variant": "default"
+    },
+    {
+      "id": "rag-back",
+      "from": "rag",
+      "to": "back",
+      "variant": "default"
+    },
+    {
+      "id": "back-agent",
+      "from": "back",
+      "to": "agent",
+      "variant": "dashed",
+      "toSide": "bottom",
+      "fromSide": "top",
+      "role": "return"
+    },
+    {
+      "id": "budget-fallback",
+      "from": "budget",
+      "to": "fallback",
+      "variant": "default",
+      "label": "No"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "83ec2f46-6170-4cd8-a1f7-b1882224c919",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\overall-system-flow.json",
+  "output": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\overall-system-flow.html",
+  "specification": {
+    "sha256": "01c14d0115acb7f9a084fafd1a978c25f03c428b53f544932f2deb5df382e5b2",
+    "bytes": 4839
+  },
+  "artifact": {
+    "sha256": "26e9d7a76d7a278dbc189b5d6e8a964b88236266b7343a8024ad232779397ef1",
+    "bytes": 951895
+  }
+}

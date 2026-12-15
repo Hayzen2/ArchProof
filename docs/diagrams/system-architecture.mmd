@@ -1,0 +1,29 @@
+flowchart TB
+    DEV[Developer] --> WEB[Nuxt Dashboard]
+    WEB --> API[Spring Boot REST API]
+    PROJECT[(Approved local project)] --> REG[Project registry & policy validator]
+    API --> REG
+    REG --> SNAP[Source/config snapshot manager]
+    SNAP --> ORCH[Verification orchestrator]
+    ORCH --> ARCH[Architecture Guardian]
+    ORCH --> FLOW[Flow Guardian]
+    ORCH --> SEC[Security Guardian]
+    ORCH --> UI[Experience Guardian]
+    ARCH --> REPORT[Report aggregator]
+    FLOW --> REPORT
+    SEC --> REPORT
+    UI --> REPORT
+    REPORT --> DB[(PostgreSQL + pgvector)]
+    REPORT --> ART[Restricted local artifact store]
+    REPORT -.-> REVIEW[Bounded AI Review Agent]
+    PROJECT -.-> RAG[Custom Java RAG]
+    RAG -.-> REVIEW
+    RAG -.-> MODELS[Optional AI Provider Adapter]
+    REVIEW -.-> MODELS
+    API -.-> FIRST[FirstRun Agent Controller]
+    FIRST -.-> POLICY[Tool Policy & Audit]
+    POLICY -.-> BROWSER[Restricted FirstRun Browser Adapter]
+    BROWSER -.-> TARGET[Isolated Target Application]
+    UI --> TARGET
+    FLOW --> TARGET
+    SEC --> TARGET

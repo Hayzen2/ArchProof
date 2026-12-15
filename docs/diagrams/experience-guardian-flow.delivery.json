@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "01bcacfd-1809-4cf9-809c-5ca0ad7a8877",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\experience-guardian-flow.json",
+  "output": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\experience-guardian-flow.html",
+  "specification": {
+    "sha256": "c0043f83075fc0ac2673685e4f6421f36fe6397eecd530c9e6c04b0d510068f8",
+    "bytes": 5529
+  },
+  "artifact": {
+    "sha256": "62223d312c03330758f3c38100a71f4fd94425a3f6e5da69c103fbe8dd5d391f",
+    "bytes": 955407
+  }
+}

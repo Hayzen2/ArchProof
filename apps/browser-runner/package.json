@@ -1,0 +1,13 @@
+{
+  "name": "@archproof/browser-runner",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright-only scaffold — no test scenarios implemented",
+  "scripts": {
+    "lint": "eslint . --max-warnings=0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  }
+}

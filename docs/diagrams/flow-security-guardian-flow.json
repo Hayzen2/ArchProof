@@ -1,0 +1,307 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ArchProof · Flow and Security Guardian flow",
+    "subtitle": "Planned design · Only the target uses disposable dependencies. An unavailable event observer yields INCONCLUSIVE.",
+    "locale": "en",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "output": "docs/diagrams/flow-security-guardian-flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Isolated setup"
+    },
+    {
+      "id": "lane1",
+      "label": "Flow Guardian"
+    },
+    {
+      "id": "lane2",
+      "label": "Security Guardian"
+    },
+    {
+      "id": "lane3",
+      "label": "Report & cleanup"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "src",
+      "lane": "lane0",
+      "col": 0,
+      "type": "external",
+      "label": "Codebase",
+      "sublabel": "Local project",
+      "icon": "start"
+    },
+    {
+      "id": "run",
+      "lane": "lane0",
+      "col": 1,
+      "type": "backend",
+      "label": "Verification Orchestrator",
+      "sublabel": "Prepare isolated tests"
+    },
+    {
+      "id": "deps",
+      "lane": "lane0",
+      "col": 2,
+      "type": "external",
+      "label": "Testcontainers",
+      "sublabel": "Temporary dependencies"
+    },
+    {
+      "id": "testdb",
+      "lane": "lane0",
+      "col": 3,
+      "type": "database",
+      "label": "Test PostgreSQL",
+      "sublabel": "Disposable target DB",
+      "brand": "postgresql",
+      "width": 162
+    },
+    {
+      "id": "broker",
+      "lane": "lane0",
+      "col": 4,
+      "type": "external",
+      "label": "RabbitMQ",
+      "sublabel": "Disposable if required"
+    },
+    {
+      "id": "app",
+      "lane": "lane0",
+      "col": 5,
+      "type": "backend",
+      "label": "Target Application",
+      "sublabel": "Start test instance",
+      "brand": "spring",
+      "width": 181
+    },
+    {
+      "id": "flow",
+      "lane": "lane1",
+      "col": 5,
+      "type": "security",
+      "label": "Flow Guardian",
+      "sublabel": "Approved workflow tests"
+    },
+    {
+      "id": "http",
+      "lane": "lane1",
+      "col": 4,
+      "type": "backend",
+      "label": "Send HTTP requests"
+    },
+    {
+      "id": "changes",
+      "lane": "lane1",
+      "col": 3,
+      "type": "backend",
+      "label": "Verify DB changes",
+      "sublabel": "Temporary test DB"
+    },
+    {
+      "id": "events",
+      "lane": "lane1",
+      "col": 2,
+      "type": "backend",
+      "label": "Verify async events",
+      "sublabel": "Correlated messages"
+    },
+    {
+      "id": "eval",
+      "lane": "lane1",
+      "col": 1,
+      "type": "security",
+      "label": "Evaluate outcomes",
+      "sublabel": "Expected vs actual"
+    },
+    {
+      "id": "sec",
+      "lane": "lane2",
+      "col": 5,
+      "type": "security",
+      "label": "Security Guardian",
+      "sublabel": "Synthetic users & roles"
+    },
+    {
+      "id": "auth",
+      "lane": "lane2",
+      "col": 4,
+      "type": "backend",
+      "label": "Test authentication"
+    },
+    {
+      "id": "access",
+      "lane": "lane2",
+      "col": 3,
+      "type": "backend",
+      "label": "Test authorization"
+    },
+    {
+      "id": "ops",
+      "lane": "lane2",
+      "col": 2,
+      "type": "security",
+      "label": "Verify operations",
+      "sublabel": "Allowed & denied"
+    },
+    {
+      "id": "collect",
+      "lane": "lane3",
+      "col": 1,
+      "type": "backend",
+      "label": "Collect outcomes",
+      "sublabel": "Tests & evidence"
+    },
+    {
+      "id": "agg",
+      "lane": "lane3",
+      "col": 2,
+      "type": "backend",
+      "label": "Report Aggregator"
+    },
+    {
+      "id": "db",
+      "lane": "lane3",
+      "col": 3,
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Persistent ArchProof DB",
+      "brand": "postgresql",
+      "width": 150
+    },
+    {
+      "id": "clean",
+      "lane": "lane3",
+      "col": 4,
+      "type": "backend",
+      "label": "Clean up tests",
+      "sublabel": "Dispose environment",
+      "icon": "stop"
+    }
+  ],
+  "edges": [
+    {
+      "id": "src-run",
+      "from": "src",
+      "to": "run",
+      "variant": "default"
+    },
+    {
+      "id": "run-deps",
+      "from": "run",
+      "to": "deps",
+      "variant": "default"
+    },
+    {
+      "id": "deps-testdb",
+      "from": "deps",
+      "to": "testdb",
+      "variant": "default"
+    },
+    {
+      "id": "testdb-broker",
+      "from": "testdb",
+      "to": "broker",
+      "variant": "default"
+    },
+    {
+      "id": "broker-app",
+      "from": "broker",
+      "to": "app",
+      "variant": "default"
+    },
+    {
+      "id": "app-flow",
+      "from": "app",
+      "to": "flow",
+      "variant": "default"
+    },
+    {
+      "id": "flow-http",
+      "from": "flow",
+      "to": "http",
+      "variant": "default"
+    },
+    {
+      "id": "http-changes",
+      "from": "http",
+      "to": "changes",
+      "variant": "default"
+    },
+    {
+      "id": "changes-events",
+      "from": "changes",
+      "to": "events",
+      "variant": "default"
+    },
+    {
+      "id": "events-eval",
+      "from": "events",
+      "to": "eval",
+      "variant": "default"
+    },
+    {
+      "id": "eval-collect",
+      "from": "eval",
+      "to": "collect",
+      "variant": "default"
+    },
+    {
+      "id": "collect-agg",
+      "from": "collect",
+      "to": "agg",
+      "variant": "default"
+    },
+    {
+      "id": "agg-db",
+      "from": "agg",
+      "to": "db",
+      "variant": "default"
+    },
+    {
+      "id": "db-clean",
+      "from": "db",
+      "to": "clean",
+      "variant": "default"
+    },
+    {
+      "id": "app-sec",
+      "from": "app",
+      "to": "sec",
+      "variant": "default"
+    },
+    {
+      "id": "sec-auth",
+      "from": "sec",
+      "to": "auth",
+      "variant": "default"
+    },
+    {
+      "id": "auth-access",
+      "from": "auth",
+      "to": "access",
+      "variant": "default"
+    },
+    {
+      "id": "access-ops",
+      "from": "access",
+      "to": "ops",
+      "variant": "default"
+    },
+    {
+      "id": "ops-collect",
+      "from": "ops",
+      "to": "collect",
+      "variant": "default"
+    }
+  ]
+}

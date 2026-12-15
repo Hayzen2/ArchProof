@@ -1,0 +1,318 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ArchProof · Architecture Guardian flow",
+    "subtitle": "Planned design · No Target Application startup. Build and execution errors are inconclusive.",
+    "locale": "en",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "output": "docs/diagrams/architecture-guardian-flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Static verification"
+    },
+    {
+      "id": "lane1",
+      "label": "Java"
+    },
+    {
+      "id": "lane2",
+      "label": "Nuxt"
+    },
+    {
+      "id": "lane3",
+      "label": "Rule outcomes"
+    },
+    {
+      "id": "lane4",
+      "label": "Report"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "src",
+      "lane": "lane0",
+      "col": 0,
+      "type": "external",
+      "label": "Codebase",
+      "sublabel": "Local project",
+      "icon": "start"
+    },
+    {
+      "id": "guard",
+      "lane": "lane0",
+      "col": 1,
+      "type": "security",
+      "label": "Architecture Guardian",
+      "sublabel": "Static checks only"
+    },
+    {
+      "id": "build",
+      "lane": "lane1",
+      "col": 0,
+      "type": "backend",
+      "label": "Build Java classes",
+      "sublabel": "Isolated build"
+    },
+    {
+      "id": "rules",
+      "lane": "lane1",
+      "col": 1,
+      "type": "backend",
+      "label": "Load rules",
+      "sublabel": "Architecture constraints"
+    },
+    {
+      "id": "unit",
+      "lane": "lane1",
+      "col": 2,
+      "type": "security",
+      "label": "Run ArchUnit",
+      "sublabel": "Dependency graph"
+    },
+    {
+      "id": "cycles",
+      "lane": "lane1",
+      "col": 3,
+      "type": "security",
+      "label": "Detect violations",
+      "sublabel": "Dependencies & cycles"
+    },
+    {
+      "id": "read",
+      "lane": "lane2",
+      "col": 0,
+      "type": "frontend",
+      "label": "Read Nuxt source",
+      "sublabel": "Frontend files",
+      "brand": "vue",
+      "width": 168
+    },
+    {
+      "id": "imports",
+      "lane": "lane2",
+      "col": 1,
+      "type": "frontend",
+      "label": "Analyze imports",
+      "sublabel": "Module boundaries"
+    },
+    {
+      "id": "lint",
+      "lane": "lane2",
+      "col": 2,
+      "type": "security",
+      "label": "Run ESLint",
+      "sublabel": "AST checks"
+    },
+    {
+      "id": "bad",
+      "lane": "lane2",
+      "col": 3,
+      "type": "security",
+      "label": "Detect violations",
+      "sublabel": "Frontend boundaries"
+    },
+    {
+      "id": "norm",
+      "lane": "lane3",
+      "col": 4,
+      "type": "backend",
+      "label": "Normalize results",
+      "sublabel": "Include execution errors"
+    },
+    {
+      "id": "state",
+      "lane": "lane3",
+      "col": 3,
+      "type": "backend",
+      "label": "Check outcome?",
+      "sublabel": "Per rule",
+      "icon": "decision"
+    },
+    {
+      "id": "fail",
+      "lane": "lane3",
+      "col": 1,
+      "type": "security",
+      "label": "FAIL",
+      "sublabel": "Confirmed violation",
+      "icon": "failure"
+    },
+    {
+      "id": "pass",
+      "lane": "lane3",
+      "col": 2,
+      "type": "backend",
+      "label": "PASS",
+      "sublabel": "Rule satisfied",
+      "icon": "success"
+    },
+    {
+      "id": "err",
+      "lane": "lane3",
+      "col": 0,
+      "type": "external",
+      "label": "INCONCLUSIVE",
+      "sublabel": "Build or check error",
+      "icon": "neutral"
+    },
+    {
+      "id": "collect",
+      "lane": "lane4",
+      "col": 1,
+      "type": "backend",
+      "label": "Collect evidence",
+      "sublabel": "Rule IDs & violations"
+    },
+    {
+      "id": "agg",
+      "lane": "lane4",
+      "col": 2,
+      "type": "backend",
+      "label": "Report Aggregator"
+    },
+    {
+      "id": "db",
+      "lane": "lane4",
+      "col": 3,
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Save report",
+      "icon": "success",
+      "brand": "postgresql",
+      "tag": "END",
+      "width": 150
+    }
+  ],
+  "edges": [
+    {
+      "id": "src-guard",
+      "from": "src",
+      "to": "guard",
+      "variant": "default"
+    },
+    {
+      "id": "guard-build",
+      "from": "guard",
+      "to": "build",
+      "variant": "default"
+    },
+    {
+      "id": "build-rules",
+      "from": "build",
+      "to": "rules",
+      "variant": "default"
+    },
+    {
+      "id": "rules-unit",
+      "from": "rules",
+      "to": "unit",
+      "variant": "default"
+    },
+    {
+      "id": "unit-cycles",
+      "from": "unit",
+      "to": "cycles",
+      "variant": "default"
+    },
+    {
+      "id": "cycles-norm",
+      "from": "cycles",
+      "to": "norm",
+      "variant": "default"
+    },
+    {
+      "id": "norm-state",
+      "from": "norm",
+      "to": "state",
+      "variant": "default"
+    },
+    {
+      "id": "state-fail",
+      "from": "state",
+      "to": "fail",
+      "variant": "default",
+      "label": "Violation"
+    },
+    {
+      "id": "fail-collect",
+      "from": "fail",
+      "to": "collect",
+      "variant": "default"
+    },
+    {
+      "id": "collect-agg",
+      "from": "collect",
+      "to": "agg",
+      "variant": "default"
+    },
+    {
+      "id": "agg-db",
+      "from": "agg",
+      "to": "db",
+      "variant": "default"
+    },
+    {
+      "id": "guard-read",
+      "from": "guard",
+      "to": "read",
+      "variant": "default"
+    },
+    {
+      "id": "read-imports",
+      "from": "read",
+      "to": "imports",
+      "variant": "default"
+    },
+    {
+      "id": "imports-lint",
+      "from": "imports",
+      "to": "lint",
+      "variant": "default"
+    },
+    {
+      "id": "lint-bad",
+      "from": "lint",
+      "to": "bad",
+      "variant": "default"
+    },
+    {
+      "id": "bad-norm",
+      "from": "bad",
+      "to": "norm",
+      "variant": "default"
+    },
+    {
+      "id": "state-pass",
+      "from": "state",
+      "to": "pass",
+      "variant": "default",
+      "label": "Clear"
+    },
+    {
+      "id": "pass-collect",
+      "from": "pass",
+      "to": "collect",
+      "variant": "default"
+    },
+    {
+      "id": "state-err",
+      "from": "state",
+      "to": "err",
+      "variant": "default",
+      "label": "Error"
+    },
+    {
+      "id": "err-collect",
+      "from": "err",
+      "to": "collect",
+      "variant": "default"
+    }
+  ]
+}

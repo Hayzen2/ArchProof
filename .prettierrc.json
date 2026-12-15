@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/prettierrc",
+  "plugins": [
+    "prettier-plugin-java",
+    "@prettier/plugin-xml"
+  ],
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": "*.xml",
+      "options": {
+        "xmlWhitespaceSensitivity": "ignore"
+      }
+    }
+  ]
+}

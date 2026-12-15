@@ -1,0 +1,26 @@
+# Proposed future v0.2 FirstRun goal policy. NOT implemented or executable yet.
+# All identifiers below are illustrative. The future policy parser must reject
+# unsupported actions, unknown assertions and unapproved origins.
+version: 1
+first_run:
+  enabled: false
+  goals:
+    - id: FIRST_PROJECT_REPORT
+      description: Create a sample project and reach its report page
+      target_origin: http://localhost:3001
+      allowed_origins:
+        - http://localhost:3001
+      fixture_id: synthetic_new_user
+      starting_path: /
+      completion:
+        type: route_matches
+        path: /projects/sample/report
+      budgets:
+        max_actions: 20
+        max_duration_seconds: 120
+      allowed_actions:
+        - observe_page
+        - click_element
+        - fill_field
+        - navigate_approved_route
+        - stop

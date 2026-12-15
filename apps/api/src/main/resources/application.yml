@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: archproof-api
+
+server:
+  port: 8080

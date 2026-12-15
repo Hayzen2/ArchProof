@@ -1,0 +1,46 @@
+{
+  "name": "archproof",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ArchProof base scaffold — no application features implemented",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "apps/web",
+    "apps/browser-runner",
+    "packages/nuxt-analyzer"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @archproof/web",
+    "dev:api": "mvn -f apps/api/pom.xml spring-boot:run",
+    "build:web": "npm run build --workspace @archproof/web",
+    "test:api": "mvn -B -f apps/api/pom.xml test",
+    "format": "prettier . --write && prettier docs/AI-MODEL.MD --parser markdown --write",
+    "format:check": "prettier . --check && prettier docs/AI-MODEL.MD --parser markdown --check",
+    "lint:root": "eslint . --max-warnings=0",
+    "lint:web": "npm run lint --workspace @archproof/web",
+    "lint:browser": "npm run lint --workspace @archproof/browser-runner",
+    "lint:analyzer": "npm run lint --workspace @archproof/nuxt-analyzer",
+    "lint:js": "npm run lint:root && npm run lint:web && npm run lint:browser && npm run lint:analyzer",
+    "lint:java": "mvn -B -f apps/api/pom.xml validate",
+    "lint": "npm run lint:js && npm run lint:java",
+    "check": "npm run format:check && npm run lint",
+    "precommit:check": "lint-staged --concurrent false",
+    "hooks:install": "husky",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@prettier/plugin-xml": "3.4.2",
+    "eslint": "^9.39.1",
+    "globals": "^16.5.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.0",
+    "prettier": "3.9.10",
+    "prettier-plugin-java": "2.11.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0"
+  }
+}

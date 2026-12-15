@@ -1,0 +1,46 @@
+# ArchProof proposed project verification policy — NOT implemented/executable.
+# Paths are relative to a separately approved canonical local project root.
+# IDs refer to future application-owned allowlists; never user-supplied commands.
+version: 1
+project:
+  name: appointment-demo
+  backend_path: backend
+  frontend_path: frontend
+  documents:
+    - docs/adr/**/*.md
+    - docs/specs/**/*.md
+verification:
+  profile: configured
+  required_check_ids:
+    - ARCH-001
+    - ARCH-NUXT-001
+    - FLOW-BOOKING
+    - SEC-BOOKING
+    - UI-BOOKING
+  architecture:
+    rules:
+      - id: ARCH-001
+        kind: java_forbidden_dependency
+        from: '..controller..'
+        to: '..repository..'
+        adr: docs/adr/001-layered.md
+      - id: ARCH-NUXT-001
+        kind: nuxt_forbidden_import
+        from: frontend/app/components/**
+        to: frontend/server/**
+  approved_tests:
+    - id: FLOW-BOOKING
+      runner: junit
+      fixture: appointment_booking
+    - id: SEC-BOOKING
+      runner: junit
+      fixture: synthetic_roles
+    - id: UI-BOOKING
+      runner: playwright
+      fixture: booking_form
+      allowed_origin: http://localhost:3001
+  timeouts:
+    per_stage_seconds: 120
+  artifacts:
+    redact_sensitive_fields: true
+    max_total_mb_per_run: 50

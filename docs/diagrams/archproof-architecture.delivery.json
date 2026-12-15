@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "af25ec9b-5635-4bd6-a4c9-0d5fa713c20f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\archproof-architecture.json",
+  "output": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\archproof-architecture.html",
+  "specification": {
+    "sha256": "8b3a70de3149a7f4eb9bf900631a9a93b07136199f69ef43bc5e3bfe62a96a4d",
+    "bytes": 8779
+  },
+  "artifact": {
+    "sha256": "b37081d2eebe11d799d3c738cb088242cc5ec501238c8cbe19109df0262b2349",
+    "bytes": 985530
+  }
+}

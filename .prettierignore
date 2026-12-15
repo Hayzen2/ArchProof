@@ -1,0 +1,17 @@
+node_modules/
+.nuxt/
+.output/
+.data/
+.cache/
+coverage/
+dist/
+target/
+test-results/
+playwright-report/
+playwright/.cache/
+*.snap.png
+*.lock
+package-lock.json
+.env
+.env.*
+!.env.example

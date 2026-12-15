@@ -1,0 +1,277 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "ArchProof · Experience Guardian flow",
+    "subtitle": "Planned design · A missing baseline skips only the visual comparison.",
+    "locale": "en",
+    "visual_preset": "classic",
+    "quality_profile": "showcase",
+    "output": "docs/diagrams/experience-guardian-flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "lane0",
+      "label": "Browser setup"
+    },
+    {
+      "id": "lane1",
+      "label": "Experience Guardian"
+    },
+    {
+      "id": "lane2",
+      "label": "Visual comparison"
+    },
+    {
+      "id": "lane3",
+      "label": "Report"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "run",
+      "lane": "lane0",
+      "col": 0,
+      "type": "backend",
+      "label": "Verification Orchestrator",
+      "sublabel": "Prepare environment",
+      "icon": "start"
+    },
+    {
+      "id": "app",
+      "lane": "lane0",
+      "col": 1,
+      "type": "backend",
+      "label": "Target Application",
+      "sublabel": "Start isolated app",
+      "brand": "spring",
+      "width": 181
+    },
+    {
+      "id": "play",
+      "lane": "lane0",
+      "col": 2,
+      "type": "frontend",
+      "label": "Launch Playwright",
+      "sublabel": "Browser session",
+      "icon": "frontend"
+    },
+    {
+      "id": "tests",
+      "lane": "lane0",
+      "col": 3,
+      "type": "security",
+      "label": "Run configured tests",
+      "sublabel": "Experience Guardian"
+    },
+    {
+      "id": "ui",
+      "lane": "lane1",
+      "col": 0,
+      "type": "frontend",
+      "label": "UI interactions",
+      "sublabel": "Expected behavior"
+    },
+    {
+      "id": "layout",
+      "lane": "lane1",
+      "col": 1,
+      "type": "frontend",
+      "label": "Responsive layout",
+      "sublabel": "Configured viewports"
+    },
+    {
+      "id": "axe",
+      "lane": "lane1",
+      "col": 2,
+      "type": "security",
+      "label": "Accessibility",
+      "sublabel": "axe-core"
+    },
+    {
+      "id": "baseline",
+      "lane": "lane1",
+      "col": 3,
+      "type": "backend",
+      "label": "Approved baseline?",
+      "sublabel": "Visual regression",
+      "icon": "decision"
+    },
+    {
+      "id": "compare",
+      "lane": "lane2",
+      "col": 3,
+      "type": "security",
+      "label": "Compare screenshots",
+      "sublabel": "Approved baseline"
+    },
+    {
+      "id": "skip",
+      "lane": "lane2",
+      "col": 4,
+      "type": "external",
+      "label": "SKIPPED",
+      "sublabel": "No approved baseline",
+      "icon": "neutral"
+    },
+    {
+      "id": "collect",
+      "lane": "lane3",
+      "col": 0,
+      "type": "backend",
+      "label": "Collect test results"
+    },
+    {
+      "id": "capture",
+      "lane": "lane3",
+      "col": 1,
+      "type": "backend",
+      "label": "Capture evidence",
+      "sublabel": "Screenshots & logs"
+    },
+    {
+      "id": "agg",
+      "lane": "lane3",
+      "col": 2,
+      "type": "backend",
+      "label": "Report Aggregator"
+    },
+    {
+      "id": "db",
+      "lane": "lane3",
+      "col": 3,
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Save report",
+      "brand": "postgresql",
+      "width": 150
+    },
+    {
+      "id": "show",
+      "lane": "lane3",
+      "col": 4,
+      "type": "frontend",
+      "label": "Display findings",
+      "sublabel": "Dashboard",
+      "icon": "success",
+      "brand": "vue",
+      "tag": "END",
+      "width": 168
+    }
+  ],
+  "edges": [
+    {
+      "id": "run-app",
+      "from": "run",
+      "to": "app",
+      "variant": "default"
+    },
+    {
+      "id": "app-play",
+      "from": "app",
+      "to": "play",
+      "variant": "default"
+    },
+    {
+      "id": "play-tests",
+      "from": "play",
+      "to": "tests",
+      "variant": "default"
+    },
+    {
+      "id": "tests-ui",
+      "from": "tests",
+      "to": "ui",
+      "variant": "default"
+    },
+    {
+      "id": "ui-collect",
+      "from": "ui",
+      "to": "collect",
+      "variant": "default"
+    },
+    {
+      "id": "collect-capture",
+      "from": "collect",
+      "to": "capture",
+      "variant": "default"
+    },
+    {
+      "id": "capture-agg",
+      "from": "capture",
+      "to": "agg",
+      "variant": "default"
+    },
+    {
+      "id": "agg-db",
+      "from": "agg",
+      "to": "db",
+      "variant": "default"
+    },
+    {
+      "id": "db-show",
+      "from": "db",
+      "to": "show",
+      "variant": "default"
+    },
+    {
+      "id": "tests-layout",
+      "from": "tests",
+      "to": "layout",
+      "variant": "default"
+    },
+    {
+      "id": "layout-collect",
+      "from": "layout",
+      "to": "collect",
+      "variant": "default"
+    },
+    {
+      "id": "tests-axe",
+      "from": "tests",
+      "to": "axe",
+      "variant": "default"
+    },
+    {
+      "id": "axe-collect",
+      "from": "axe",
+      "to": "collect",
+      "variant": "default"
+    },
+    {
+      "id": "tests-baseline",
+      "from": "tests",
+      "to": "baseline",
+      "variant": "default"
+    },
+    {
+      "id": "baseline-compare",
+      "from": "baseline",
+      "to": "compare",
+      "variant": "default",
+      "label": "Yes"
+    },
+    {
+      "id": "compare-collect",
+      "from": "compare",
+      "to": "collect",
+      "variant": "default"
+    },
+    {
+      "id": "baseline-skip",
+      "from": "baseline",
+      "to": "skip",
+      "variant": "default",
+      "label": "No"
+    },
+    {
+      "id": "skip-collect",
+      "from": "skip",
+      "to": "collect",
+      "variant": "default"
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "ArchProof · Proposed PostgreSQL schema",
+    "subtitle": "All 11 tables proposed  ·  pgvector  ·  One parent to zero or more children",
+    "locale": "en",
+    "output": "docs/diagrams/archproof-erd.html",
+    "quality_profile": "standard"
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 86,
+    "gapY": 68
+  },
+  "entities": [
+    {
+      "id": "projects",
+      "label": "projects",
+      "tag": "Project management",
+      "col": 0,
+      "row": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "root_path",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "verification_runs",
+      "label": "verification_runs",
+      "tag": "Verification",
+      "col": 1,
+      "row": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "key": "fk",
+          "name": "project_id",
+          "type": "uuid",
+          "references": "projects.id"
+        },
+        {
+          "name": "snapshot_hash",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz"
+        }
+      ]
+    },
+    {
+      "id": "check_results",
+      "label": "check_results",
+      "tag": "Verification",
+      "col": 2,
+      "row": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "key": "fk",
+          "name": "verification_run_id",
+          "type": "uuid",
+          "references": "verification_runs.id"
+        },
+        {
+          "name": "guardian",
+          "type": "text"
+        },
+        {
+          "name": "check_key",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "label": "findings",
+      "tag": "Verification",
+      "col": 3,
+      "row": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "key": "fk",
+          "name": "check_result_id",
+          "type": "uuid",
+          "references": "check_results.id"
+        },
+        {
+          "name": "severity",
+          "type": "text"
+        },
+        {
+          "name": "message",
+          "type": "text"
+        },
+        {
+          "name": "source_path",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "label": "evidence",
+      "tag": "Verification evidence",
+      "col": 3,
+      "row": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "key": "fk",
+          "name": "check_result_id",
+          "type": "uuid",
+          "references": "check_results.id"
+        },
+        {
+          "name": "log",
+          "type": "text"
+        },
+        {
+          "name": "screenshot",
+          "type": "bytea"
+        },
+        {
+          "name": "trace_archive",
+          "type": "bytea"
+        },
+        {
+          "name": "size_bytes",
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "label": "documents",
+      "tag": "RAG",
+      "col": 0,
+      "row": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "key": "fk",
+          "name": "project_id",
+          "type": "uuid",
+          "references": "projects.id"
+        },
+        {
+          "name": "path",
+          "type": "text"
+        },
+        {
+          "name": "snapshot_hash",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "document_chunks",
+      "label": "document_chunks",
+      "tag": "RAG",
+      "col": 0,
+      "row": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "key": "fk",
+          "name": "document_id",
+          "type": "uuid",
+          "references": "documents.id"
+        },
+        {
+          "name": "ordinal",
+          "type": "int"
+        },
+        {
+          "name": "content",
+          "type": "text"
+        },
+        {
+          "name": "model",
+          "type": "text"
+        },
+        {
+          "name": "embedding",
+          "type": "vector"
+        }
+      ]
+    },
+    {
+      "id": "agent_sessions",
+      "label": "agent_sessions",
+      "tag": "AI review",
+      "col": 1,
+      "row": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "key": "fk",
+          "name": "verification_run_id",
+          "type": "uuid",
+          "references": "verification_runs.id"
+        },
+        {
+          "name": "model",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "summary",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "agent_tool_calls",
+      "label": "agent_tool_calls",
+      "tag": "AI review",
+      "col": 1,
+      "row": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "key": "fk",
+          "name": "agent_session_id",
+          "type": "uuid",
+          "references": "agent_sessions.id"
+        },
+        {
+          "name": "tool_name",
+          "type": "text"
+        },
+        {
+          "name": "arguments",
+          "type": "jsonb"
+        },
+        {
+          "name": "result",
+          "type": "jsonb"
+        }
+      ]
+    },
+    {
+      "id": "firstrun_sessions",
+      "label": "firstrun_sessions",
+      "tag": "FirstRun",
+      "col": 2,
+      "row": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "key": "fk",
+          "name": "verification_run_id",
+          "type": "uuid",
+          "references": "verification_runs.id"
+        },
+        {
+          "name": "goal",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "firstrun_steps",
+      "label": "firstrun_steps",
+      "tag": "FirstRun",
+      "col": 2,
+      "row": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "key": "pk"
+        },
+        {
+          "key": "fk",
+          "name": "firstrun_session_id",
+          "type": "uuid",
+          "references": "firstrun_sessions.id"
+        },
+        {
+          "name": "step_no",
+          "type": "int"
+        },
+        {
+          "name": "action",
+          "type": "jsonb"
+        },
+        {
+          "name": "outcome",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "projects_verification_runs",
+      "from": "projects",
+      "to": "verification_runs",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "verification_runs_check_results",
+      "from": "verification_runs",
+      "to": "check_results",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "check_results_findings",
+      "from": "check_results",
+      "to": "findings",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "check_results_evidence",
+      "from": "check_results",
+      "to": "evidence",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "projects_documents",
+      "from": "projects",
+      "to": "documents",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "documents_document_chunks",
+      "from": "documents",
+      "to": "document_chunks",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "verification_runs_agent_sessions",
+      "from": "verification_runs",
+      "to": "agent_sessions",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "agent_sessions_agent_tool_calls",
+      "from": "agent_sessions",
+      "to": "agent_tool_calls",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "verification_runs_firstrun_sessions",
+      "from": "verification_runs",
+      "to": "firstrun_sessions",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    },
+    {
+      "id": "firstrun_sessions_firstrun_steps",
+      "from": "firstrun_sessions",
+      "to": "firstrun_steps",
+      "fromCardinality": "one",
+      "toCardinality": "many",
+      "toOptional": true
+    }
+  ]
+}

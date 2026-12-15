@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ArchProof · Agentic AI-Assisted Full-Stack Verification",
+    "subtitle": "Solid ━ Deterministic verification     ·     Dashed ┄ Optional AI & FirstRun",
+    "locale": "en",
+    "output": "docs/diagrams/archproof-architecture.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "security": {
+          "label": "Verification"
+        },
+        "cloud": {
+          "label": "Optional AI"
+        },
+        "external": {
+          "label": "External"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "frontend",
+      "label": "User",
+      "pos": [
+        46,
+        280
+      ],
+      "size": [
+        192,
+        82
+      ]
+    },
+    {
+      "id": "ui",
+      "type": "frontend",
+      "label": "Dashboard",
+      "sublabel": "Nuxt 4 / Vue 3",
+      "brand": "vue",
+      "pos": [
+        46,
+        415
+      ],
+      "size": [
+        192,
+        82
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Spring Boot REST API",
+      "brand": "spring",
+      "pos": [
+        360,
+        415
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "run",
+      "type": "backend",
+      "label": "Verification Orchestrator",
+      "pos": [
+        680,
+        415
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "report",
+      "type": "backend",
+      "label": "Report Aggregator",
+      "pos": [
+        1000,
+        415
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "rag",
+      "type": "cloud",
+      "label": "Custom Java RAG Engine",
+      "pos": [
+        680,
+        250
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "review",
+      "type": "cloud",
+      "label": "Bounded AI Review Agent",
+      "pos": [
+        1000,
+        250
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "first",
+      "type": "cloud",
+      "label": "FirstRun Agent Controller",
+      "pos": [
+        1320,
+        415
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "arch",
+      "type": "security",
+      "label": "Architecture Guardian",
+      "sublabel": "ArchUnit / ESLint",
+      "pos": [
+        360,
+        630
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "sec",
+      "type": "security",
+      "label": "Security Guardian",
+      "sublabel": "Authorization Tests",
+      "pos": [
+        680,
+        630
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "flow",
+      "type": "security",
+      "label": "Flow Guardian",
+      "sublabel": "JUnit / Testcontainers",
+      "pos": [
+        1000,
+        630
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "exp",
+      "type": "security",
+      "label": "Experience Guardian",
+      "sublabel": "Playwright / axe-core",
+      "pos": [
+        1320,
+        630
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "browser",
+      "type": "cloud",
+      "label": "FirstRun Browser Adapter",
+      "pos": [
+        1320,
+        800
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "target",
+      "type": "external",
+      "label": "Target Application",
+      "sublabel": "Spring Boot + Nuxt",
+      "pos": [
+        840,
+        800
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "code",
+      "type": "external",
+      "label": "Codebase",
+      "sublabel": "Local files, configured tests & docs",
+      "pos": [
+        360,
+        75
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "PostgreSQL + pgvector",
+      "brand": "postgresql",
+      "pos": [
+        1000,
+        75
+      ],
+      "size": [
+        246,
+        82
+      ]
+    },
+    {
+      "id": "ai",
+      "type": "cloud",
+      "label": "AI Provider",
+      "sublabel": "Ollama / Hosted API",
+      "brand": "ollama",
+      "pos": [
+        1320,
+        75
+      ],
+      "size": [
+        246,
+        82
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Client",
+      "wraps": [
+        "user",
+        "ui"
+      ],
+      "pad": 28
+    },
+    {
+      "kind": "region",
+      "label": "ArchProof Backend · Spring Boot modular monolith",
+      "wraps": [
+        "api",
+        "run",
+        "report",
+        "rag",
+        "review",
+        "first"
+      ],
+      "pad": 28
+    },
+    {
+      "kind": "region",
+      "label": "Isolated Verification Environment",
+      "wraps": [
+        "arch",
+        "sec",
+        "flow",
+        "exp",
+        "browser",
+        "target"
+      ],
+      "pad": 28
+    },
+    {
+      "kind": "region",
+      "label": "External Components",
+      "wraps": [
+        "code",
+        "db",
+        "ai"
+      ],
+      "pad": 28
+    }
+  ],
+  "connections": [
+    {
+      "id": "user-ui",
+      "from": "user",
+      "to": "ui",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ui-api",
+      "from": "ui",
+      "to": "api",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-run",
+      "from": "api",
+      "to": "run",
+      "variant": "emphasis"
+    },
+    {
+      "id": "run-arch",
+      "from": "run",
+      "to": "arch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "run-sec",
+      "from": "run",
+      "to": "sec",
+      "variant": "emphasis"
+    },
+    {
+      "id": "run-flow",
+      "from": "run",
+      "to": "flow",
+      "variant": "emphasis"
+    },
+    {
+      "id": "run-exp",
+      "from": "run",
+      "to": "exp",
+      "variant": "emphasis"
+    },
+    {
+      "id": "arch-report",
+      "from": "arch",
+      "to": "report",
+      "variant": "emphasis"
+    },
+    {
+      "id": "sec-report",
+      "from": "sec",
+      "to": "report",
+      "variant": "emphasis"
+    },
+    {
+      "id": "flow-report",
+      "from": "flow",
+      "to": "report",
+      "variant": "emphasis"
+    },
+    {
+      "id": "exp-report",
+      "from": "exp",
+      "to": "report",
+      "variant": "emphasis"
+    },
+    {
+      "id": "report-db",
+      "from": "report",
+      "to": "db",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-ui",
+      "from": "api",
+      "to": "ui",
+      "variant": "default"
+    },
+    {
+      "id": "db-api",
+      "from": "db",
+      "to": "api",
+      "variant": "default",
+      "label": "reports"
+    },
+    {
+      "id": "code-arch",
+      "from": "code",
+      "to": "arch",
+      "variant": "default"
+    },
+    {
+      "id": "code-target",
+      "from": "code",
+      "to": "target",
+      "variant": "default"
+    },
+    {
+      "id": "code-run",
+      "from": "code",
+      "to": "run",
+      "variant": "default",
+      "label": "tests"
+    },
+    {
+      "id": "sec-target",
+      "from": "sec",
+      "to": "target",
+      "variant": "default"
+    },
+    {
+      "id": "flow-target",
+      "from": "flow",
+      "to": "target",
+      "variant": "default"
+    },
+    {
+      "id": "exp-target",
+      "from": "exp",
+      "to": "target",
+      "variant": "default"
+    },
+    {
+      "id": "code-rag",
+      "from": "code",
+      "to": "rag",
+      "variant": "dashed"
+    },
+    {
+      "id": "db-review",
+      "from": "db",
+      "to": "review",
+      "variant": "dashed",
+      "label": "findings"
+    },
+    {
+      "id": "review-rag",
+      "from": "review",
+      "to": "rag",
+      "variant": "dashed"
+    },
+    {
+      "id": "rag-db",
+      "from": "rag",
+      "to": "db",
+      "variant": "dashed"
+    },
+    {
+      "id": "db-rag",
+      "from": "db",
+      "to": "rag",
+      "variant": "dashed"
+    },
+    {
+      "id": "review-ai",
+      "from": "review",
+      "to": "ai",
+      "variant": "dashed"
+    },
+    {
+      "id": "first-ai",
+      "from": "first",
+      "to": "ai",
+      "variant": "dashed"
+    },
+    {
+      "id": "rag-ai",
+      "from": "rag",
+      "to": "ai",
+      "variant": "dashed",
+      "label": "embeddings"
+    },
+    {
+      "id": "first-browser",
+      "from": "first",
+      "to": "browser",
+      "variant": "dashed"
+    },
+    {
+      "id": "browser-first",
+      "from": "browser",
+      "to": "first",
+      "variant": "dashed"
+    },
+    {
+      "id": "browser-target",
+      "from": "browser",
+      "to": "target",
+      "variant": "dashed"
+    },
+    {
+      "id": "target-browser",
+      "from": "target",
+      "to": "browser",
+      "variant": "dashed"
+    },
+    {
+      "id": "first-report",
+      "from": "first",
+      "to": "report",
+      "variant": "dashed"
+    }
+  ]
+}

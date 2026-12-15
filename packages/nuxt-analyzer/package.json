@@ -1,0 +1,10 @@
+{
+  "name": "@archproof/nuxt-analyzer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reserved Nuxt architecture analyzer workspace",
+  "scripts": {
+    "lint": "eslint . --max-warnings=0"
+  }
+}

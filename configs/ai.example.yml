@@ -1,0 +1,28 @@
+# PROPOSED CONFIGURATION ONLY — ArchProof does not parse or apply these settings yet.
+# Copy the relevant values into the future application configuration when the AI adapters exist.
+# Example balanced local profile: quantized 4B LLM, modest context, one active agent session.
+# Adjust model/provider/context to the task and measured hardware capacity; see docs/AI-MODEL.MD.
+
+ai:
+  enabled: false # default: deterministic verification works without AI
+  provider: ollama
+  base_url: http://127.0.0.1:11434
+  llm:
+    model: qwen3.5:4b-q4_K_M
+    context_tokens: 4096
+  embeddings:
+    provider: ollama
+    model: embeddinggemma:300m
+  review_agent:
+    enabled: false
+    max_tool_calls: 8
+  limits:
+    max_concurrent_sessions: 1
+    request_timeout_seconds: 120
+
+firstrun:
+  enabled: false
+  observation_mode: accessibility_tree
+  max_steps: 12
+  screenshots: on_failure
+  require_approved_origin: true

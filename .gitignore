@@ -1,0 +1,29 @@
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+.data/
+.cache/
+dist/
+coverage/
+*.log
+
+# Java / Maven
+target/
+*.class
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Browser test artifacts
+playwright-report/
+test-results/
+*.snap.png
+
+# Editor and OS
+.idea/
+.vscode/*.local.json
+.DS_Store
+Thumbs.db

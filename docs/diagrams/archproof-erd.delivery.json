@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "acf40f94-e65d-476c-a091-5ec46e255b1c",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\archproof-erd.json",
+  "output": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\archproof-erd.html",
+  "specification": {
+    "sha256": "340c4532cd08436b2d25d1f930efdc93d803afebb3aaa9b46d54f3b60615b0c3",
+    "bytes": 9226
+  },
+  "artifact": {
+    "sha256": "2554666b9ce803c9f20417bbe7208c4a940717bf3ed04a4d524c9beb9072b138",
+    "bytes": 977230
+  }
+}

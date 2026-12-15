@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f72056fa-8511-4cb6-90b1-31e8dc95e997",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\firstrun-guardian-flow.json",
+  "output": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\firstrun-guardian-flow.html",
+  "specification": {
+    "sha256": "e18078320d293db307bff471e5d6a36b2025df10cc7b76cdf7b44eb2f979177b",
+    "bytes": 7769
+  },
+  "artifact": {
+    "sha256": "c80612785f4437a61a25bcb5be18eea6d07bea2ddda07afd7cc7e524d2b6bf38",
+    "bytes": 971936
+  }
+}

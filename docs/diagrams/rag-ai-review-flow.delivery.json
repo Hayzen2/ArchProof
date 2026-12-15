@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "19cb6e5d-c9cb-4521-9e2d-43e8f31e2ee3",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\rag-ai-review-flow.json",
+  "output": "C:\\Users\\THIS PC\\Desktop\\ArchProof\\docs\\diagrams\\rag-ai-review-flow.html",
+  "specification": {
+    "sha256": "e215eae86c45648f105d625f3be2c958f112737a96f7302e13a9271ed37e4e80",
+    "bytes": 5999
+  },
+  "artifact": {
+    "sha256": "2d527debd36d29112a65b25c5ef076e9c3c376bbe7070fd9a95d8ac88de15a36",
+    "bytes": 962092
+  }
+}
