@@ -11,6 +11,7 @@ export default [
       '**/.output/**',
       '**/target/**',
       '**/dist/**',
+      '.github/modernize/**',
     ],
   },
   js.configs.recommended,
