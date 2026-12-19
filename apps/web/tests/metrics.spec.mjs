@@ -55,7 +55,9 @@ test('cold paint, theme, filters, navigation, live execution and stable chrome',
       await p.keyboard.press('Escape')
     }
     if (title === 'Verification runs') {
-      await p.getByLabel('lifecycles').selectOption('Completed')
+      await p.getByRole('button', { name: 'Filters' }).click()
+      await p.getByRole('checkbox', { name: 'Completed' }).check()
+      await p.keyboard.press('Escape')
       await p.getByRole('button', { name: 'Next page' }).click()
     }
     if (title === 'Reports')

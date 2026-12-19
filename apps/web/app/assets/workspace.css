@@ -229,7 +229,6 @@ button:disabled {
 button:hover,
 .btn:hover,
 .line:hover,
-.runrow:hover,
 nav a:hover {
   background: var(--soft);
   text-decoration: none;
@@ -300,8 +299,7 @@ dialog,
   font-weight: 400;
 }
 .line > svg,
-.row > svg,
-.runrow > svg {
+.row > svg {
   color: var(--sub);
 }
 .bar a {
@@ -378,11 +376,40 @@ header {
 }
 header a {
   color: var(--ink);
+  text-decoration: none;
+}
+header a:hover {
+  text-decoration: none;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
 }
 main {
-  margin: auto;
+  flex: 1 0 auto;
+  width: 100%;
+  margin: 0 auto;
   max-width: 1536px;
   padding: 32px 36px 64px;
+}
+/* Full-width rule, text aligned to main's content edge (also past its 1536px cap); fixed height, static text. */
+.appfoot {
+  --inset: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px 24px;
+  height: 48px;
+  padding: 0 max(var(--inset), calc((100% - 1536px) / 2 + var(--inset)));
+  border-top: 1px solid var(--line);
+  color: var(--sub);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.appfoot .facts {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
 }
 .mobile {
   display: none;
@@ -480,38 +507,13 @@ th:first-child,
 td:first-child {
   padding-left: 20px;
 }
-thead,
-.labels {
+thead {
   background: var(--bg);
   color: var(--sub);
   font-size: 12px;
 }
 td a {
   color: var(--sub);
-}
-.runrow {
-  display: grid;
-  grid-template-columns: 1fr 1.8fr 1.2fr 1.3fr 1fr 1.3fr 0.9fr 18px;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 20px;
-  border-top: 1px solid var(--line);
-  font-weight: 400;
-  font-size: 13px;
-  color: var(--sub);
-}
-.runrow b {
-  color: var(--ink);
-  font-weight: 550;
-}
-.runrow code {
-  color: var(--blue);
-}
-.labels,
-.labels:hover {
-  font-size: 12px;
-  padding-block: 9px;
-  background: var(--bg);
 }
 .tabs {
   border-bottom: 1px solid var(--line);
@@ -550,7 +552,7 @@ dialog.drawer {
   padding: 6px;
   box-shadow: var(--shadow);
 }
-[popover] button {
+#appearance button {
   width: 148px;
   justify-content: space-between;
 }
@@ -595,14 +597,8 @@ details[open] > :not(summary),
   main {
     padding: 24px;
   }
-  .runrow {
-    grid-template-columns: 1fr 1.5fr 1fr;
-  }
-  .labels {
-    display: none;
-  }
-  .runrow > svg {
-    display: none;
+  .appfoot {
+    --inset: 24px;
   }
 }
 @media (max-width: 960px) {
@@ -637,18 +633,13 @@ details[open] > :not(summary),
   main {
     padding: 20px 12px;
   }
+  .appfoot {
+    --inset: 12px;
+  }
   .bar,
   .line,
   .pad {
     padding: 14px;
-  }
-  .runrow {
-    padding: 14px;
-    grid-template-columns: 1fr 1fr;
-  }
-  .runrow b {
-    grid-row: 1;
-    grid-column: 1/-1;
   }
   .row select,
   .row input {

@@ -86,6 +86,7 @@ onUnmounted(() => {
         </div>
       </header>
       <main id="content" tabindex="-1"><slot /></main>
+      <AppFooter />
     </div>
     <Transition
       ><div v-if="w.notice" role="status" class="toast">{{ w.notice }}</div></Transition

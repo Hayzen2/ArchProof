@@ -1,0 +1,615 @@
+/* Verification runs: toolbar, filter popover, chips, table, phone list, tooltips. */
+
+.muted {
+  color: var(--sub);
+}
+
+/* Toolbar ---------------------------------------------------------------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.runs-page {
+  gap: 16px;
+}
+.runs-page > .heading {
+  margin-bottom: 8px;
+}
+.searchbox {
+  position: relative;
+  display: block;
+  flex: 1 1 200px;
+  max-width: 360px;
+}
+.searchbox > svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 15px;
+  height: 15px;
+  color: var(--sub);
+  pointer-events: none;
+}
+.searchbox input {
+  width: 100%;
+  padding-left: 32px;
+}
+.toolbar > .projectpick {
+  width: 192px;
+}
+.sortpick {
+  display: block;
+  margin-left: auto;
+}
+.sortpick select {
+  width: 148px;
+}
+.filterbtn {
+  font-weight: 500;
+  gap: 6px;
+  padding-inline: 10px 12px;
+}
+.filterbtn svg {
+  width: 15px;
+  height: 15px;
+  color: var(--sub);
+}
+.filterbtn.on {
+  border-color: var(--blue);
+  color: var(--selected-text, var(--blue));
+}
+.filterbtn.on svg {
+  color: currentColor;
+}
+.filterbtn .count {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--sel);
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Filter popover --------------------------------------------------------- */
+.filterpanel {
+  width: min(400px, calc(100vw - 16px));
+  padding: 16px 16px 8px;
+  border-color: var(--edge);
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+}
+.filterpanel:popover-open {
+  display: grid;
+}
+.filterpanel fieldset {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.filterpanel .span {
+  grid-column: 1 / -1;
+}
+.filterpanel legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.filterpanel legend small {
+  display: inline;
+  margin-left: 6px;
+  font-weight: 400;
+}
+.opts {
+  display: grid;
+  gap: 2px;
+}
+.opts.two {
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+}
+.opts label {
+  min-height: 30px;
+  gap: 8px;
+  font-weight: 400;
+  cursor: pointer;
+}
+.opts input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+}
+.panelfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.panelfoot .quiet {
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+/* Applied filter chips --------------------------------------------------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: -4px;
+}
+.chip {
+  min-height: 28px;
+  gap: 6px;
+  padding: 2px 6px 2px 10px;
+  border-color: var(--line);
+  border-radius: 4px;
+  background: var(--soft);
+  font-size: 12px;
+  font-weight: 500;
+}
+.chip:hover {
+  border-color: var(--edge);
+  background: var(--soft);
+}
+.chip svg {
+  width: 13px;
+  height: 13px;
+  color: var(--sub);
+}
+.chip:hover svg {
+  color: var(--ink);
+}
+.chips .clearall {
+  min-height: 28px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* Table ------------------------------------------------------------------ */
+.runs {
+  container: runs / inline-size;
+}
+.runtable {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.runtable th {
+  height: 36px;
+  padding-block: 0;
+  border-top: 0;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.runtable td {
+  height: 48px;
+  padding-block: 6px;
+  vertical-align: middle;
+  color: var(--sub);
+}
+.runtable th:last-child,
+.runtable td:last-child {
+  padding-right: 8px;
+}
+.w-run {
+  width: 108px;
+}
+.w-project {
+  width: 16%;
+}
+.w-guard {
+  width: 112px;
+}
+.w-status {
+  width: 116px;
+}
+.w-start {
+  width: 116px;
+}
+.w-dur {
+  width: 84px;
+}
+.w-act {
+  width: 48px;
+}
+.num {
+  text-align: right;
+}
+.runtable tbody tr {
+  cursor: pointer;
+}
+.runtable tbody td {
+  transition: background var(--fast);
+}
+.runtable tbody tr:hover > td,
+.runtable tbody tr:has(:focus-visible) > td {
+  background: var(--soft);
+}
+.sorter {
+  min-height: 28px;
+  margin-left: -6px;
+  padding: 2px 6px;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 500;
+}
+.num .sorter {
+  margin: 0 -6px 0 0;
+  flex-direction: row-reverse;
+}
+.sorter svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.55;
+}
+th[aria-sort='ascending'] .sorter,
+th[aria-sort='descending'] .sorter {
+  color: var(--ink);
+}
+th[aria-sort='ascending'] .sorter svg,
+th[aria-sort='descending'] .sorter svg {
+  opacity: 1;
+}
+.runid {
+  display: inline-block;
+  padding: 2px 0;
+  font-weight: 400;
+}
+.runid code {
+  color: var(--blue);
+}
+.runid:hover code {
+  color: var(--hover);
+}
+.proj {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 500;
+}
+.guards {
+  display: inline-flex;
+  gap: 8px;
+  padding: 4px;
+  margin-left: -4px;
+  border-radius: 4px;
+  color: var(--sub);
+}
+.guards svg {
+  width: 16px;
+  height: 16px;
+}
+.runtable time {
+  border-radius: 3px;
+  text-decoration: underline dotted var(--edge);
+  text-underline-offset: 4px;
+  cursor: default;
+}
+.runtable td:has(.result) {
+  white-space: normal;
+}
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 2px;
+  font-size: 13px;
+}
+.result .mark {
+  font-size: 13px;
+}
+.result > * + *::before {
+  content: '·';
+  content: '·' / '';
+  margin-right: 8px;
+  color: var(--edge);
+}
+.result > .tallies::before,
+.result > progress + *::before {
+  content: none;
+}
+.tallies {
+  display: inline-flex;
+  gap: 10px;
+}
+.tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sub);
+  cursor: default;
+}
+.tally svg {
+  width: 13px;
+  height: 13px;
+}
+.tally.PASS svg {
+  color: var(--pass);
+}
+.tally.FAIL svg {
+  color: var(--fail);
+}
+.tally.WARNING svg {
+  color: var(--warn);
+}
+progress.checks {
+  width: 64px;
+  height: 4px;
+}
+.act {
+  text-align: right;
+}
+.iconbtn {
+  min-height: 30px;
+  width: 30px;
+  padding: 0;
+}
+.iconbtn svg {
+  width: 16px;
+  height: 16px;
+}
+.merged,
+.merged2 {
+  display: none;
+}
+
+/* Merge related columns as the table narrows. */
+@container runs (max-width: 999px) {
+  .runtable .c-project,
+  .runtable .c-dur {
+    display: none;
+  }
+  .runtable .merged {
+    display: block;
+    margin-top: 1px;
+    font-size: 12px;
+    color: var(--sub);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .runtable td:first-child .merged {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .w-run {
+    width: 22%;
+  }
+  .runtable td {
+    height: 56px;
+  }
+}
+@container runs (max-width: 759px) {
+  .runtable .c-guard,
+  .runtable .c-result {
+    display: none;
+  }
+  .runtable .merged2 {
+    display: block;
+    margin-top: 2px;
+    white-space: normal;
+  }
+  .w-status {
+    width: auto;
+  }
+  .w-run {
+    width: 32%;
+  }
+}
+
+/* Phone list ------------------------------------------------------------- */
+.runlist {
+  display: none;
+}
+@container runs (max-width: 559px) {
+  .runtable {
+    display: none;
+  }
+  .runlist {
+    display: block;
+  }
+}
+.runlist li {
+  position: relative;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--line);
+}
+.runlist li:first-child {
+  border-top: 0;
+}
+.runlist li:has(.stretch:active) {
+  background: var(--soft);
+}
+.rl-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.rl-head .proj {
+  flex: 1;
+}
+.rl-head .iconbtn {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  min-height: 44px;
+  margin-right: -10px;
+}
+.stretch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.stretch:focus-visible {
+  outline: 0;
+}
+.stretch:focus-visible::after {
+  outline: 2px solid var(--selected-text, var(--blue));
+  outline-offset: -2px;
+}
+.rl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin-top: 4px;
+}
+.rl-grid .full {
+  grid-column: 1 / -1;
+}
+.rl-grid dt {
+  font-size: 12px;
+  color: var(--sub);
+}
+.rl-grid dd {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.rl-grid .mark,
+.rl-grid .result .mark {
+  font-size: 13px;
+}
+
+/* Empty state ------------------------------------------------------------ */
+.runs-empty {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 32px 20px 36px;
+  border-top: 1px solid var(--line);
+}
+.runs-empty b {
+  color: var(--ink);
+}
+.runs-empty :is(button, .btn) {
+  margin-top: 12px;
+}
+
+/* Row actions menu ------------------------------------------------------- */
+.menu {
+  display: none;
+  min-width: 168px;
+  padding: 4px;
+  border-color: var(--edge);
+}
+.menu:popover-open {
+  display: grid;
+}
+.menu [role='menuitem'] {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  justify-content: flex-start;
+  text-decoration: none;
+}
+.menu [role='menuitem']:hover,
+.menu [role='menuitem']:focus-visible {
+  background: var(--sel);
+  color: var(--selected-text, var(--blue));
+  outline: 0;
+}
+
+/* Tooltips --------------------------------------------------------------- */
+.tipwrap {
+  position: relative;
+  display: inline-flex;
+}
+.tip {
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 2px;
+  width: max-content;
+  display: grid;
+  gap: 2px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px #10182226;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--fast) var(--ease),
+    translate var(--fast) var(--ease),
+    visibility 0s linear var(--fast);
+}
+.tip.open {
+  opacity: 1;
+  visibility: visible;
+  translate: -50% 0;
+  pointer-events: auto;
+  transition:
+    opacity var(--fast) var(--ease),
+    translate var(--fast) var(--ease);
+}
+.tipline {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+@media (max-width: 640px) {
+  .searchbox {
+    flex: 1 1 calc(100% - 120px);
+    max-width: none;
+  }
+  /* Phones: search + Filters on the first row, project + sort on the second. */
+  .filterbtn {
+    order: 1;
+  }
+  .toolbar > .projectpick {
+    order: 2;
+    flex: 1 1 140px;
+    width: auto;
+  }
+  .sortpick {
+    order: 3;
+    margin-left: 0;
+  }
+  .sortpick select {
+    width: 144px;
+    white-space: nowrap;
+  }
+  .opts label {
+    min-height: 40px;
+  }
+}
+@media (pointer: coarse) {
+  .chip,
+  .chips .clearall {
+    min-height: 36px;
+  }
+}

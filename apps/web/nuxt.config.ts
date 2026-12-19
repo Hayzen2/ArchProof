@@ -8,12 +8,13 @@ export default defineNuxtConfig({
       nuxtLink: { prefetchOn: { visibility: false, interaction: true } },
     },
   },
-  runtimeConfig: { public: { dataMode: 'mock' } },
+  runtimeConfig: { public: { dataMode: 'mock', buildYear: new Date().getFullYear() } },
   css: [
     '@fontsource-variable/geist/index.css',
     '@fontsource/ibm-plex-mono/latin-400.css',
     '~/assets/workspace.css',
     '~/assets/dropdowns.css',
+    '~/assets/runs.css',
   ],
   vite: {
     ssr: { noExternal: ['unctx'] },
