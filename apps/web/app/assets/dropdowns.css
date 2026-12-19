@@ -1,0 +1,121 @@
+select {
+  color: var(--ink);
+  background-color: var(--surface);
+  border-color: var(--edge);
+  transition: border-color var(--fast);
+}
+select:enabled:hover {
+  border-color: var(--blue);
+}
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+select option {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+select option:checked {
+  background-color: var(--sel);
+  color: var(--selected-text, var(--blue));
+}
+/* Keep neighbouring filters in place when the selected label changes. */
+.row > select {
+  width: 160px;
+}
+.row > select[aria-label='Project'],
+.row > select[aria-label='projects'] {
+  width: 192px;
+}
+.row > select[aria-label^='Sort'] {
+  width: 120px;
+}
+.row > label:has(> select) {
+  width: 200px;
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  .row > label:has(> select) {
+    flex: 1 1 200px;
+  }
+}
+#appearance {
+  border-color: var(--edge);
+  padding: 4px;
+}
+#appearance button {
+  border-radius: 3px;
+  padding-inline: 10px;
+  transform: none;
+}
+#appearance button[aria-pressed='true'] {
+  color: var(--selected-text, var(--blue));
+  background: var(--sel);
+}
+
+/* Keep platform pickers where the browser cannot style the open menu. */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    align-items: center;
+    gap: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  select::picker-icon {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border: solid var(--sub);
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  select:open {
+    border-color: var(--blue);
+  }
+  select:open::picker-icon {
+    transform: translateY(2px) rotate(225deg);
+    border-color: var(--selected-text, var(--blue));
+  }
+  select::picker(select) {
+    margin-block: 5px;
+    padding: 4px;
+    max-height: min(320px, 45dvh);
+    max-width: calc(100vw - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: var(--control);
+    padding: 6px 10px;
+    border-radius: 3px;
+    font-weight: 400;
+    white-space: normal;
+    cursor: pointer;
+  }
+  select option::checkmark {
+    order: 1;
+    color: currentColor;
+  }
+  select option:hover:not(:checked) {
+    background: var(--soft);
+  }
+  select option:checked {
+    font-weight: 500;
+  }
+  select option:focus-visible {
+    outline-offset: -2px;
+  }
+}
