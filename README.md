@@ -89,13 +89,13 @@ Prettier includes plugins for Java and XML. ESLint handles Vue/TypeScript/JavaSc
 
 ArchProof does **not** implement Git analysis or provider PR integration. Instead, the developer selects an approved local project, validates its configuration and chooses which explicitly approved checks to run.
 
-| User action | What happens |
-| --- | --- |
-| **Run configured checks** | Execute every enabled approved check for the selected project |
-| **Run selected checks** | Execute an explicit allowlisted subset, while clearly marking remaining required checks as `SKIPPED` |
-| **View report** | Inspect rule/test results, coverage, source snapshot identity, logs, screenshots and traces |
-| **Ask AI to explain** | Optionally retrieve approved ADRs and let the read-only Review Agent investigate stored evidence |
-| **FirstRun (later)** | Let a permission-bounded browser agent attempt one synthetic onboarding goal |
+| User action               | What happens                                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Run configured checks** | Execute every enabled approved check for the selected project                                        |
+| **Run selected checks**   | Execute an explicit allowlisted subset, while clearly marking remaining required checks as `SKIPPED` |
+| **View report**           | Inspect rule/test results, coverage, source snapshot identity, logs, screenshots and traces          |
+| **Ask AI to explain**     | Optionally retrieve approved ADRs and let the read-only Review Agent investigate stored evidence     |
+| **FirstRun (later)**      | Let a permission-bounded browser agent attempt one synthetic onboarding goal                         |
 
 A future `archproof.yml` will declare the approved project subdirectories, checks, UI origins, fixtures and budgets. The illustrative configuration is [`configs/archproof.example.yml`](configs/archproof.example.yml). **No backend code currently loads or runs it.**
 
@@ -254,19 +254,19 @@ firstrun:
 
 Replace the indicated value in **one selected full profile**; do not load all alternative models together. These examples show each candidate's purpose, not an unconditional recommendation.
 
-| Model | Replace configuration key with | When to consider |
-| --- | --- | --- |
-| Qwen3.5 2B | `ai.llm.model: qwen3.5:2b-q4_K_M` | Small multimodal/text-first FirstRun experiments |
-| Qwen3 1.7B | `ai.llm.model: qwen3:1.7b` | Lowest-footprint agent API development |
-| Qwen3 4B | `ai.llm.model: qwen3:4b` | Text-focused tool selection and code review |
-| Qwen3.5 4B | `ai.llm.model: qwen3.5:4b-q4_K_M` | Balanced tool calling and optional vision |
-| Phi-4 Mini | `ai.llm.model: phi4-mini` | Compare structured reasoning/tool behavior |
-| Gemma 3 4B | `ai.llm.model: gemma3:4b` | Compare screenshot understanding; independently verify tool support |
-| Qwen3.5 9B | `ai.llm.model: qwen3.5:9b-q4_K_M` | Higher-capacity benchmark with resource headroom |
-| EmbeddingGemma 300M | `ai.embeddings.model: embeddinggemma:300m` | Standard multilingual Markdown retrieval |
-| Quantized EmbeddingGemma | `ai.embeddings.model: embeddinggemma:300m-qat-q4_0` | Very small retrieval footprint |
-| Qwen3 Embedding 0.6B | `ai.embeddings.model: qwen3-embedding:0.6b` | Benchmark multilingual/longer-context retrieval |
-| Nomic Embed Text | `ai.embeddings.model: nomic-embed-text` | Minimal-footprint embedding baseline |
+| Model                    | Replace configuration key with                      | When to consider                                                    |
+| ------------------------ | --------------------------------------------------- | ------------------------------------------------------------------- |
+| Qwen3.5 2B               | `ai.llm.model: qwen3.5:2b-q4_K_M`                   | Small multimodal/text-first FirstRun experiments                    |
+| Qwen3 1.7B               | `ai.llm.model: qwen3:1.7b`                          | Lowest-footprint agent API development                              |
+| Qwen3 4B                 | `ai.llm.model: qwen3:4b`                            | Text-focused tool selection and code review                         |
+| Qwen3.5 4B               | `ai.llm.model: qwen3.5:4b-q4_K_M`                   | Balanced tool calling and optional vision                           |
+| Phi-4 Mini               | `ai.llm.model: phi4-mini`                           | Compare structured reasoning/tool behavior                          |
+| Gemma 3 4B               | `ai.llm.model: gemma3:4b`                           | Compare screenshot understanding; independently verify tool support |
+| Qwen3.5 9B               | `ai.llm.model: qwen3.5:9b-q4_K_M`                   | Higher-capacity benchmark with resource headroom                    |
+| EmbeddingGemma 300M      | `ai.embeddings.model: embeddinggemma:300m`          | Standard multilingual Markdown retrieval                            |
+| Quantized EmbeddingGemma | `ai.embeddings.model: embeddinggemma:300m-qat-q4_0` | Very small retrieval footprint                                      |
+| Qwen3 Embedding 0.6B     | `ai.embeddings.model: qwen3-embedding:0.6b`         | Benchmark multilingual/longer-context retrieval                     |
+| Nomic Embed Text         | `ai.embeddings.model: nomic-embed-text`             | Minimal-footprint embedding baseline                                |
 
 Example for swapping the full profile's language model:
 
@@ -313,7 +313,6 @@ firstrun:
 ```
 
 A free-tier provider is neither unlimited nor guaranteed permanent. Do not commit credentials, and review the provider's terms before sending repository content, screenshots or application data off-device.
-
 
 ## Planned FirstRun Guardian (v0.2)
 

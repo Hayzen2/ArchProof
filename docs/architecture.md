@@ -16,45 +16,45 @@ A run's identity comes from **project ID + policy hash + controlled source/docum
 
 Editable diagram source: [`diagrams/system-architecture.mmd`](diagrams/system-architecture.mmd). Vector artwork: [`images/archproof-architecture.svg`](images/archproof-architecture.svg).
 
-The image groups *logical modules and restricted execution contexts*, **not separate Spring Boot microservices**.
+The image groups _logical modules and restricted execution contexts_, **not separate Spring Boot microservices**.
 
 ## 3. Component responsibilities
 
 ### Dashboard and Spring Boot core
 
-| Component | Responsibility |
-| --- | --- |
-| **Nuxt Dashboard** | Choose an approved project, select checks, launch runs, inspect evidence, optionally request AI explanation or FirstRun |
-| **REST API** | Validate requests, expose run/report data and invoke project/orchestration services |
-| **Project Registry & Policy Validator** | Approve canonical local roots, parse `archproof.yml`, validate test IDs, routes, fixtures and resource limits |
-| **Snapshot Manager** | Establish controlled source/config/document identity for one run; prevent stale/mixed-source evidence without requiring Git |
-| **Verification Orchestrator** | Select configured/explicitly approved checks, schedule restricted runners, record lifecycle and partial coverage |
-| **Report Aggregator** | Normalize independent test findings, evidence, statuses and coverage into a user-facing report |
-| **Custom Java RAG Engine** | Chunk selected Markdown, call embedding model, store/retrieve snapshot-scoped vectors and validate source citations |
-| **Bounded AI Review Agent** | Iteratively inspect stored project summary, test findings and cited documents through read-only tools |
-| **FirstRun Agent Controller** | Later: choose restricted browser actions to attempt an approved synthetic onboarding goal |
-| **Tool Policy & Audit** | Enforce typed tool allowlists, origin restrictions, execution budgets and audit records |
-| **AI Provider Adapter** | Optional local Ollama or approved hosted LLM/embedding HTTP API |
+| Component                               | Responsibility                                                                                                              |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Nuxt Dashboard**                      | Choose an approved project, select checks, launch runs, inspect evidence, optionally request AI explanation or FirstRun     |
+| **REST API**                            | Validate requests, expose run/report data and invoke project/orchestration services                                         |
+| **Project Registry & Policy Validator** | Approve canonical local roots, parse `archproof.yml`, validate test IDs, routes, fixtures and resource limits               |
+| **Snapshot Manager**                    | Establish controlled source/config/document identity for one run; prevent stale/mixed-source evidence without requiring Git |
+| **Verification Orchestrator**           | Select configured/explicitly approved checks, schedule restricted runners, record lifecycle and partial coverage            |
+| **Report Aggregator**                   | Normalize independent test findings, evidence, statuses and coverage into a user-facing report                              |
+| **Custom Java RAG Engine**              | Chunk selected Markdown, call embedding model, store/retrieve snapshot-scoped vectors and validate source citations         |
+| **Bounded AI Review Agent**             | Iteratively inspect stored project summary, test findings and cited documents through read-only tools                       |
+| **FirstRun Agent Controller**           | Later: choose restricted browser actions to attempt an approved synthetic onboarding goal                                   |
+| **Tool Policy & Audit**                 | Enforce typed tool allowlists, origin restrictions, execution budgets and audit records                                     |
+| **AI Provider Adapter**                 | Optional local Ollama or approved hosted LLM/embedding HTTP API                                                             |
 
 ### Isolated verification environment
 
-| Adapter | Responsibility |
-| --- | --- |
-| **Architecture Guardian** | ArchUnit Java dependencies and AST-aware Nuxt/ESLint import rules |
-| **Flow Guardian** | JUnit 5/Testcontainers HTTP, database and RabbitMQ assertions |
-| **Security Guardian** | Approved Spring Security access/role regression tests |
-| **Experience Guardian** | Deterministic Playwright browser journeys, axe-core, responsiveness and screenshot baselines |
+| Adapter                      | Responsibility                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------- |
+| **Architecture Guardian**    | ArchUnit Java dependencies and AST-aware Nuxt/ESLint import rules                                       |
+| **Flow Guardian**            | JUnit 5/Testcontainers HTTP, database and RabbitMQ assertions                                           |
+| **Security Guardian**        | Approved Spring Security access/role regression tests                                                   |
+| **Experience Guardian**      | Deterministic Playwright browser journeys, axe-core, responsiveness and screenshot baselines            |
 | **FirstRun Browser Adapter** | Later: restricted action/observation API; same Playwright infrastructure but not a fixed UI test script |
 
 ### External inputs and storage
 
-| Component | Responsibility |
-| --- | --- |
-| **Approved local project** | Source code, approved test manifest, ADRs/specifications and sample fixtures under authorized paths |
-| **Isolated target application** | Running Spring Boot + Nuxt sample used by approved flow/security/browser tests |
-| **PostgreSQL + pgvector** | Projects, policies, snapshot metadata, run findings, embeddings, cited chunks and audit records |
-| **Artifact store** | Restricted local directory for capped/redacted JUnit results, traces, screenshots and diff images |
-| **Optional AI provider** | Language/embedding inference; absent by default and not a source of verification authority |
+| Component                       | Responsibility                                                                                      |
+| ------------------------------- | --------------------------------------------------------------------------------------------------- |
+| **Approved local project**      | Source code, approved test manifest, ADRs/specifications and sample fixtures under authorized paths |
+| **Isolated target application** | Running Spring Boot + Nuxt sample used by approved flow/security/browser tests                      |
+| **PostgreSQL + pgvector**       | Projects, policies, snapshot metadata, run findings, embeddings, cited chunks and audit records     |
+| **Artifact store**              | Restricted local directory for capped/redacted JUnit results, traces, screenshots and diff images   |
+| **Optional AI provider**        | Language/embedding inference; absent by default and not a source of verification authority          |
 
 ## 4. Primary verification flow
 
@@ -154,18 +154,18 @@ Neither RAG nor reports require commit SHAs, branches, PR IDs or remote Git APIs
 
 ## 10. Architecture decisions
 
-| ID | Decision | Reason |
-| --- | --- | --- |
-| AD-01 | Modular Spring Boot monolith | Avoid unnecessary microservices for one developer |
-| AD-02 | Nuxt 4 + Vue 3 | Keep the dashboard aligned with target frontend stack |
-| AD-03 | Project-based explicit check selection | Avoid Git/PR analysis complexity; make initial verification understandable |
-| AD-04 | Approved controlled project snapshot | Reproducible evidence and source provenance without Git metadata |
-| AD-05 | Deterministic tool outputs own pass/fail | Prevent LLM hallucinations from changing verification outcomes |
-| AD-06 | Custom Java RAG with pgvector | Explicit chunking, retrieval and citation/security control |
-| AD-07 | Isolated JUnit/Playwright runners | Reduce host risk and isolate failures |
-| AD-08 | Optional bounded review agent | Demonstrate safe multi-step AI investigation without arbitrary actions |
-| AD-09 | FirstRun reuses Playwright with distinct policy | Add agentic onboarding exploration without another service |
-| AD-10 | No Git or PR analysis components | Preserve manageable personal-project scope |
+| ID    | Decision                                        | Reason                                                                     |
+| ----- | ----------------------------------------------- | -------------------------------------------------------------------------- |
+| AD-01 | Modular Spring Boot monolith                    | Avoid unnecessary microservices for one developer                          |
+| AD-02 | Nuxt 4 + Vue 3                                  | Keep the dashboard aligned with target frontend stack                      |
+| AD-03 | Project-based explicit check selection          | Avoid Git/PR analysis complexity; make initial verification understandable |
+| AD-04 | Approved controlled project snapshot            | Reproducible evidence and source provenance without Git metadata           |
+| AD-05 | Deterministic tool outputs own pass/fail        | Prevent LLM hallucinations from changing verification outcomes             |
+| AD-06 | Custom Java RAG with pgvector                   | Explicit chunking, retrieval and citation/security control                 |
+| AD-07 | Isolated JUnit/Playwright runners               | Reduce host risk and isolate failures                                      |
+| AD-08 | Optional bounded review agent                   | Demonstrate safe multi-step AI investigation without arbitrary actions     |
+| AD-09 | FirstRun reuses Playwright with distinct policy | Add agentic onboarding exploration without another service                 |
+| AD-10 | No Git or PR analysis components                | Preserve manageable personal-project scope                                 |
 
 ## 11. What exists versus what is planned
 
