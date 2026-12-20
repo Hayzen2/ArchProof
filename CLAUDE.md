@@ -89,13 +89,43 @@ it is run locally. Scale the run to the change:
 ## Push rules
 
 - Push only when the user asks. A request to commit is not a request to push.
-- Remote is `origin` (GitHub). Before pushing, confirm the branch and that `npm run check` passes
-  (CI runs `.github/workflows/quality.yml`). If the push includes `apps/web` changes, also run the
+- Remote is `origin` (GitHub). Before pushing, confirm the branch and that every CI step passes
+  locally (see CI below; `npm run check` alone is not enough). If the push includes `apps/web` changes, also run the
   full web e2e suite (see E2E testing policy), since CI does not.
 - Never force-push (`--force` / `--force-with-lease`) to `main`. On other branches only with the
   user's explicit OK.
 - For larger features, prefer a feature branch (`feat/<topic>`, `fix/<topic>`) and a pull request
   over pushing straight to `main`; ask the user which they want if unclear.
+
+## CI (GitHub Actions)
+
+CI is `.github/workflows/quality.yml`. Treat it as the source of truth for what must pass, and
+catch failures locally before they reach GitHub.
+
+- **Before pushing, run every step CI runs, not just `npm run check`.** Read the workflow and
+  mirror its `run:` steps. `npm run check` is a subset: today CI also runs `npm run build:web`
+  and `mvn -B -f apps/api/pom.xml verify` (`npm run check` only runs `mvn validate`). If the
+  workflow changes, re-read it instead of relying on this list.
+- **Check the whole repo, not only staged files.** The pre-commit hook checks only staged files,
+  but CI checks everything (for example, `prettier . --check`). Files that were never staged, new
+  generated output or docs can still fail CI. Run the repo-wide commands.
+- **Generated or third-party files** (diagrams, exported SVGs, vendored code, build output) belong
+  in `.prettierignore` / ESLint ignores, not in format churn. When adding such files, update the
+  ignore lists in the same change.
+- **After every push, check the run:** find it with
+  `gh run list --workflow quality.yml --commit <full-sha>`, wait with
+  `gh run watch <id> --exit-status`, then report the result to the user. On failure, read
+  `gh run view <id> --log-failed`, find the root cause, fix it, and re-check. Never call a push
+  done while its run is red or still in progress.
+- **Read the warnings too, not only failures:** scan the run log for `##[warning]` annotations
+  (deprecated actions or runtimes, deprecated packages) and tell the user about them before they
+  turn into failures.
+- **Editing the workflow itself:** pin actions to a major version (`@v7`), check the release
+  notes for breaking changes before bumping a major, and keep the runtime versions (`node-version`,
+  `java-version`) consistent with what the project uses locally. Since a workflow change can only
+  be fully verified on GitHub, watch the first run after it.
+- **When a previous run failed,** check whether a later commit already fixed it
+  (`gh run list --limit 5`) before changing anything.
 
 ## Skills to use
 
